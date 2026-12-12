@@ -12,11 +12,11 @@ import 'package:sijia_image/utils/image_helper.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 
 const String tag = 'SJImage';
-const String tag1 = 'SJPlatformImageProvider';
+const String tag1 = 'SJBytesImageProvider';
 
-/// Load image on IO platforms.
-class SJPlatformImageProvider extends ImageProvider<SJPlatformImageProvider> {
-  SJPlatformImageProvider(
+/// Load image bytes.
+class SJBytesImageProvider extends ImageProvider<SJBytesImageProvider> {
+  SJBytesImageProvider(
     this.url,
     this.width,
     this.height,
@@ -73,7 +73,7 @@ class SJPlatformImageProvider extends ImageProvider<SJPlatformImageProvider> {
     if (other.runtimeType != runtimeType) {
       return false;
     }
-    if (other is SJPlatformImageProvider) {
+    if (other is SJBytesImageProvider) {
       return requestId == other.requestId && url == other.url && width == other.width && height == other.height && scale == other.scale;
     }
     return false;
@@ -83,12 +83,12 @@ class SJPlatformImageProvider extends ImageProvider<SJPlatformImageProvider> {
   int get hashCode => Object.hash(requestId, url, width, height, scale);
 
   @override
-  Future<SJPlatformImageProvider> obtainKey(ImageConfiguration configuration) {
-    return SynchronousFuture<SJPlatformImageProvider>(this);
+  Future<SJBytesImageProvider> obtainKey(ImageConfiguration configuration) {
+    return SynchronousFuture<SJBytesImageProvider>(this);
   }
 
   @override
-  ImageStreamCompleter loadImage(SJPlatformImageProvider key, ImageDecoderCallback decode) {
+  ImageStreamCompleter loadImage(SJBytesImageProvider key, ImageDecoderCallback decode) {
     if (isOneFrameImage) {
       SJImageLog.d('loadOneFrameImage()', {'requestId': requestId, 'url': url}, tag: tag, tag1: tag1);
 
@@ -109,7 +109,7 @@ class SJPlatformImageProvider extends ImageProvider<SJPlatformImageProvider> {
         scale: key.scale,
         chunkEvents: streamChunkEvents.stream,
         informationCollector: () => <DiagnosticsNode>[
-          DiagnosticsProperty<SJPlatformImageProvider>('Image key', key),
+          DiagnosticsProperty<SJBytesImageProvider>('Image key', key),
           DiagnosticsProperty<ImageProvider>('Image provider', this),
           DiagnosticsProperty<String>('Image url', url),
         ],
@@ -201,7 +201,7 @@ class SJPlatformImageProvider extends ImageProvider<SJPlatformImageProvider> {
   }
 
   Future<ui.Codec> loadMultiFrameImage(
-    SJPlatformImageProvider key,
+    SJBytesImageProvider key,
     ImageDecoderCallback decode,
     StreamController<ImageChunkEvent> chunkEvents,
   ) async {

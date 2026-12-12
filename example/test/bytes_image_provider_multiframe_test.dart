@@ -5,7 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sijia_image/image_platform_interface.dart';
-import 'package:sijia_image/platform_image/platform_image_provider.dart';
+import 'package:sijia_image/bytes_image/bytes_image_provider.dart';
 
 class _Platform extends SJImagePlatformInterface {
   Future<String?> Function()? localPath;
@@ -69,7 +69,7 @@ void main() {
   for (final extension in ['gif', 'webp']) {
     test('file URI preserves $extension frames, Unicode, plus and escaped percent', () async {
       final file = await fixture(extension);
-      final provider = SJPlatformImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false);
+      final provider = SJBytesImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false);
       final chunks = events();
       final codec = await provider.loadMultiFrameImage(provider, ui.instantiateImageCodecWithSize, chunks);
       try {
@@ -100,7 +100,7 @@ void main() {
   test('native cached HTTP file keeps the multi-frame decode path', () async {
     final file = await fixture('gif');
     platform.localPath = () async => file.path;
-    final provider = SJPlatformImageProvider('https://example.invalid/animated.gif', 64, 32, 1, isOneFrameImage: false);
+    final provider = SJBytesImageProvider('https://example.invalid/animated.gif', 64, 32, 1, isOneFrameImage: false);
     final codec = await provider.loadMultiFrameImage(provider, ui.instantiateImageCodecWithSize, events());
     try {
       expect(codec.frameCount, 3);
@@ -117,7 +117,7 @@ void main() {
     final decode = Completer<ui.Codec>();
     final codec = _Codec();
     var ready = 0;
-    final provider = SJPlatformImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false, onImageReady: () => ready++);
+    final provider = SJBytesImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false, onImageReady: () => ready++);
     final chunks = events();
     final result = provider.loadMultiFrameImage(provider, (buffer, {getTargetSize}) {
       buffer.dispose();
@@ -143,7 +143,7 @@ void main() {
     final decode = Completer<ui.Codec>();
     final codec = _Codec();
     var ready = 0;
-    final provider = SJPlatformImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false, onImageReady: () => ready++);
+    final provider = SJBytesImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false, onImageReady: () => ready++);
     final chunks = events();
     final result = provider.loadMultiFrameImage(provider, (buffer, {getTargetSize}) {
       buffer.dispose();
@@ -165,7 +165,7 @@ void main() {
     final file = await fixture('gif');
     final codec = _Codec();
     final error = StateError('ready callback failed');
-    final provider = SJPlatformImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false, onImageReady: () => throw error);
+    final provider = SJBytesImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false, onImageReady: () => throw error);
     await expectLater(
       provider.loadMultiFrameImage(provider, (buffer, {getTargetSize}) async {
         buffer.dispose();
@@ -181,8 +181,8 @@ void main() {
   test('dispose from the ready callback does not deliver or retain the codec', () async {
     final file = await fixture('gif');
     final codec = _Codec();
-    late SJPlatformImageProvider provider;
-    provider = SJPlatformImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false, onImageReady: () => provider.dispose());
+    late SJBytesImageProvider provider;
+    provider = SJBytesImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false, onImageReady: () => provider.dispose());
     await expectLater(
       provider.loadMultiFrameImage(provider, (buffer, {getTargetSize}) async {
         buffer.dispose();
@@ -201,7 +201,7 @@ void main() {
     final firstCodec = _Codec();
     final nextCodec = _Codec();
     var ready = 0;
-    final provider = SJPlatformImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false, onImageReady: () => ready++);
+    final provider = SJBytesImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false, onImageReady: () => ready++);
     final first = provider.loadMultiFrameImage(provider, (buffer, {getTargetSize}) {
       buffer.dispose();
       firstEntered.complete();
@@ -232,7 +232,7 @@ void main() {
       entered.complete();
       return path.future;
     };
-    final provider = SJPlatformImageProvider('https://example.invalid/late.gif', 64, 32, 1, isOneFrameImage: false);
+    final provider = SJBytesImageProvider('https://example.invalid/late.gif', 64, 32, 1, isOneFrameImage: false);
     var decodes = 0;
     final chunks = events();
     final result = provider.loadMultiFrameImage(provider, (buffer, {getTargetSize}) async {
@@ -252,7 +252,7 @@ void main() {
 
   test('the decoder owns its buffer even when decoding fails', () async {
     final file = await fixture('gif');
-    final provider = SJPlatformImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false);
+    final provider = SJBytesImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false);
     final error = StateError('decoder failed');
     ui.ImmutableBuffer? passedBuffer;
     await expectLater(
@@ -273,7 +273,7 @@ void main() {
     final entered = Completer<void>();
     final decode = Completer<ui.Codec>();
     final codec = _Codec();
-    final provider = SJPlatformImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false);
+    final provider = SJBytesImageProvider(file.uri.toString(), 64, 32, 1, isOneFrameImage: false);
     provider.loadImage(provider, (buffer, {getTargetSize}) {
       buffer.dispose();
       entered.complete();

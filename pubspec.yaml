@@ -18,6 +18,7 @@ dependencies:
   sijia_base_kit:
     git:
       url: https://github.com/liusijia0525/sijia_base_kit.git
+      ref: f0038b17480b882a750defe22b7eeabce9c3f8394f8d47a4ea45ffd734580162
 
   # 本地缓存
   flutter_cache_manager: ^3.4.1

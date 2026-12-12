@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:sijia_image/sijia_image.dart';
-import 'package:sijia_image/platform_image/platform_image_provider.dart';
+import 'package:sijia_image/bytes_image/bytes_image_provider.dart';
 import 'package:sijia_image/texture_image/texture_image.dart';
 
 part 'avatar_widget.dart';
@@ -16,7 +16,7 @@ class ImageWidget extends StatelessWidget {
   const ImageWidget(
     this.imageUrl, {
     this.textureImageProvider,
-    this.platformImageProvider,
+    this.bytesImageProvider,
     this.loadingBuilder,
     this.errorBuilder,
     this.width,
@@ -27,14 +27,14 @@ class ImageWidget extends StatelessWidget {
     this.requestSmallImage = true, // 请求小图
     this.showSmallImage = true, // 显示小图
     this.useCacheProvider = false, // 使用缓存图片
-    this.useSijiaPlatformImage = false, // PlatformImage
+    this.useBytesImage = false, // BytesImage
     super.key,
   });
 
   /// SJImage 参数
   final String imageUrl;
   final SJTextureImageProvider? textureImageProvider;
-  final SJPlatformImageProvider? platformImageProvider;
+  final SJBytesImageProvider? bytesImageProvider;
   final ImageLoadingBuilder? loadingBuilder;
   final ImageErrorWidgetBuilder? errorBuilder;
   final double? width;
@@ -52,8 +52,8 @@ class ImageWidget extends StatelessWidget {
   /// 使用缓存图片
   final bool useCacheProvider;
 
-  /// PlatformImage
-  final bool useSijiaPlatformImage;
+  /// BytesImage
+  final bool useBytesImage;
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +65,7 @@ class ImageWidget extends StatelessWidget {
     return SJImage(
       imageUrl,
       textureImageProvider: textureImageProvider,
-      platformImageProvider: platformImageProvider,
+      bytesImageProvider: bytesImageProvider,
       loadingBuilder: loadingBuilder,
       errorBuilder: errorBuilder,
       width: width,
@@ -76,7 +76,7 @@ class ImageWidget extends StatelessWidget {
       requestSmallImage: requestSmallImage,
       showSmallImage: showSmallImage,
       useCacheProvider: useCacheProvider,
-      useSijiaPlatformImage: useSijiaPlatformImage,
+      useBytesImage: useBytesImage,
     );
   }
 

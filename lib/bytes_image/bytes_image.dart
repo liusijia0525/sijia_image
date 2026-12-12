@@ -3,26 +3,26 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:sijia_image/image_config.dart';
-import 'package:sijia_image/platform_image/platform_image_provider.dart';
+import 'package:sijia_image/bytes_image/bytes_image_provider.dart';
 import 'package:sijia_image/image_cache.dart';
 import 'package:sijia_image/utils/image_helper.dart';
 import 'package:sijia_image/utils/image_log.dart';
 
-export 'package:sijia_image/platform_image/platform_image_provider.dart';
+export 'package:sijia_image/bytes_image/bytes_image_provider.dart';
 export 'package:sijia_image/utils/image_helper.dart';
 export 'package:sijia_image/image_cache.dart';
 
 const String tag = 'SJImage';
-const String tag1 = 'SJPlatformImage';
+const String tag1 = 'SJBytesImage';
 
-/// 基于 IO 的图片展示
+/// 基于 Bytes 的图片展示
 /// url:
 ///   - 网络图片：http://xxx, https://xxx
 ///   - 本地图片：file:///xxx
 ///   - Native Asset： asset://xxx
 ///   - Flutter Asset：assets/images/xxx
-class SJPlatformImage extends StatefulWidget {
-  const SJPlatformImage(
+class SJBytesImage extends StatefulWidget {
+  const SJBytesImage(
     this.url,
     this.width,
     this.height, {
@@ -39,7 +39,7 @@ class SJPlatformImage extends StatefulWidget {
   });
 
   /// Load image
-  final SJPlatformImageProvider? provider;
+  final SJBytesImageProvider? provider;
 
   /// A builder that specifies the widget to display to the user while an image is still loading.
   final ImageLoadingBuilder? loadingBuilder;
@@ -76,12 +76,12 @@ class SJPlatformImage extends StatefulWidget {
 
   @override
   State<StatefulWidget> createState() {
-    return SJPlatformImageState();
+    return SJBytesImageState();
   }
 }
 
-class SJPlatformImageState extends State<SJPlatformImage> {
-  SJPlatformImageProvider? _imageProvider;
+class SJBytesImageState extends State<SJBytesImage> {
+  SJBytesImageProvider? _imageProvider;
   ImageStream? _imageStream;
   ImageStreamCompleterHandle? _imageStreamCompleterHandle;
   ImageInfo? _imageInfo;
@@ -102,7 +102,7 @@ class SJPlatformImageState extends State<SJPlatformImage> {
   bool get isTickerEnabled => TickerMode.of(context);
 
   /// Image Provider
-  SJPlatformImageProvider get imageProvider {
+  SJBytesImageProvider get imageProvider {
     // 使用外部的 ImageProvider
     if (widget.provider != null) {
       return widget.provider!;
@@ -136,7 +136,7 @@ class SJPlatformImageState extends State<SJPlatformImage> {
   }
 
   @override
-  void didUpdateWidget(SJPlatformImage oldWidget) {
+  void didUpdateWidget(SJBytesImage oldWidget) {
     super.didUpdateWidget(oldWidget);
     SJImageLog.d('didUpdateWidget', {'newWidget.url': widget.url, 'oldWidget.url': oldWidget.url}, tag: tag, tag1: tag1);
     if (_reloadImageOnSignatureChanged()) {
@@ -211,9 +211,9 @@ class SJPlatformImageState extends State<SJPlatformImage> {
     }
   }
 
-  SJPlatformImageProvider _getImageProvider() {
+  SJBytesImageProvider _getImageProvider() {
     /// 创建一个新的 ImageProvider
-    SJPlatformImageProvider provider = SJPlatformImageProvider(
+    SJBytesImageProvider provider = SJBytesImageProvider(
       _getImageUrl(),
       _getImageWidth().toInt(),
       _getImageHeight().toInt(),
@@ -222,13 +222,13 @@ class SJPlatformImageState extends State<SJPlatformImage> {
 
     /// Cache
     if (widget.useCacheProvider) {
-      provider = SJImageCache.getPlatformImageProvider(provider);
+      provider = SJImageCache.getBytesImageProvider(provider);
     }
 
     return provider;
   }
 
-  void _loadImage(SJPlatformImageProvider provider) {
+  void _loadImage(SJBytesImageProvider provider) {
     final ImageStream newStream = provider.resolve(createLocalImageConfiguration(context));
     _updateImageStream(newStream);
   }
@@ -253,7 +253,7 @@ class SJPlatformImageState extends State<SJPlatformImage> {
     if (SJImageHelper.isAppInBackground) {
       return false;
     }
-    final SJPlatformImageProvider? provider = widget.provider ?? _imageProvider;
+    final SJBytesImageProvider? provider = widget.provider ?? _imageProvider;
     if (provider == null || _lastException == null) {
       return false;
     }
@@ -320,7 +320,7 @@ class SJPlatformImageState extends State<SJPlatformImage> {
 
   String _buildLoadSignature() {
     final double dpr = View.of(context).devicePixelRatio;
-    final SJPlatformImageProvider? provider = widget.provider;
+    final SJBytesImageProvider? provider = widget.provider;
     return '${widget.url}|${widget.width}|${widget.height}|${widget.requestSmallImage}|${widget.showSmallImage}|$dpr|${provider?.requestId}';
   }
 

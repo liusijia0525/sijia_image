@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sijia_image/platform_image/platform_image.dart';
+import 'package:sijia_image/bytes_image/bytes_image.dart';
 import 'package:sijia_image/texture_image/texture_image.dart';
 import 'package:sijia_image/utils/image_log.dart';
 
@@ -12,7 +12,7 @@ class SJImage extends StatefulWidget {
   const SJImage(
     this.imageUrl, {
     this.textureImageProvider,
-    this.platformImageProvider,
+    this.bytesImageProvider,
     this.loadingBuilder,
     this.errorBuilder,
     this.width,
@@ -23,14 +23,14 @@ class SJImage extends StatefulWidget {
     this.requestSmallImage = true, // 请求小图
     this.showSmallImage = true, // 显示小图
     this.useCacheProvider = false, // 使用缓存图片
-    this.useSijiaPlatformImage = false, // PlatformImage
+    this.useBytesImage = false, // BytesImage
     super.key,
   });
 
   /// SJImage 参数
   final String imageUrl;
   final SJTextureImageProvider? textureImageProvider;
-  final SJPlatformImageProvider? platformImageProvider;
+  final SJBytesImageProvider? bytesImageProvider;
   final ImageLoadingBuilder? loadingBuilder;
   final ImageErrorWidgetBuilder? errorBuilder;
   final double? width;
@@ -48,8 +48,8 @@ class SJImage extends StatefulWidget {
   /// 使用缓存图片
   final bool useCacheProvider;
 
-  /// PlatformImage
-  final bool useSijiaPlatformImage;
+  /// BytesImage
+  final bool useBytesImage;
 
   @override
   State<StatefulWidget> createState() => SJImageState();
@@ -87,13 +87,13 @@ class SJImageState extends State<SJImage> {
       tag: 'SJImage',
     );
 
-    /// Platform Image
-    if (widget.useSijiaPlatformImage) {
-      return SJPlatformImage(
+    /// Bytes Image
+    if (widget.useBytesImage) {
+      return SJBytesImage(
         widget.imageUrl,
         width,
         height,
-        provider: widget.platformImageProvider,
+        provider: widget.bytesImageProvider,
         loadingBuilder: widget.loadingBuilder,
         errorBuilder: widget.errorBuilder,
         scale: widget.scale,

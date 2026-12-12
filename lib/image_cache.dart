@@ -1,18 +1,18 @@
 import 'package:sijia_base_kit/utils/data_parser/list_parser.dart';
-import 'package:sijia_image/platform_image/platform_image_provider.dart';
+import 'package:sijia_image/bytes_image/bytes_image_provider.dart';
 import 'package:sijia_image/texture_image/texture_image_provider.dart';
 
 class SJImageCache {
-  /// Platform
-  static final List<CachePlatformImageProvider> _cachePlatformImageProvider = [];
+  /// Bytes
+  static final List<CacheBytesImageProvider> _cacheBytesImageProvider = [];
 
   /// Texture
   static final List<CacheTextureImageProvider> _cacheTextureImageProvider = [];
 
-  /// get Platform image provider
-  static SJPlatformImageProvider getPlatformImageProvider(SJPlatformImageProvider provider) {
+  /// get Bytes image provider
+  static SJBytesImageProvider getBytesImageProvider(SJBytesImageProvider provider) {
     // find
-    CachePlatformImageProvider? cached = _cachePlatformImageProvider.findOrNull((item) {
+    CacheBytesImageProvider? cached = _cacheBytesImageProvider.findOrNull((item) {
       return item.provider.url == provider.url &&
           item.provider.width == provider.width &&
           item.provider.height == provider.height &&
@@ -24,14 +24,14 @@ class SJImageCache {
     }
 
     // add copied
-    SJPlatformImageProvider copied = SJPlatformImageProvider(
+    SJBytesImageProvider copied = SJBytesImageProvider(
       provider.url,
       provider.width,
       provider.height,
       provider.scale,
       isOneFrameImage: provider.isOneFrameImage,
     );
-    _cachePlatformImageProvider.add(CachePlatformImageProvider(copied));
+    _cacheBytesImageProvider.add(CacheBytesImageProvider(copied));
     return copied;
   }
 
@@ -62,8 +62,8 @@ class SJImageCache {
 
   /// remove
   static void remove(SJTextureImageProvider provider) {
-    // Platform
-    _cachePlatformImageProvider.removeWhere((item) =>
+    // Bytes
+    _cacheBytesImageProvider.removeWhere((item) =>
         item.provider.url == provider.url &&
         item.provider.width == provider.width &&
         item.provider.height == provider.height &&
@@ -78,18 +78,18 @@ class SJImageCache {
 
   /// clear all
   static void clearAll() {
-    // Platform
-    clearPlatformCache();
+    // Bytes
+    clearBytesCache();
     // Texture
     clearTextureCache();
   }
 
-  /// clear Platform
-  static void clearPlatformCache() {
-    for (final CachePlatformImageProvider item in _cachePlatformImageProvider) {
+  /// clear Bytes
+  static void clearBytesCache() {
+    for (final CacheBytesImageProvider item in _cacheBytesImageProvider) {
       item.provider.dispose();
     }
-    _cachePlatformImageProvider.clear();
+    _cacheBytesImageProvider.clear();
   }
 
   /// clear Texture
@@ -101,11 +101,11 @@ class SJImageCache {
   }
 }
 
-/// Platform
-class CachePlatformImageProvider {
-  CachePlatformImageProvider(this.provider);
+/// Bytes
+class CacheBytesImageProvider {
+  CacheBytesImageProvider(this.provider);
 
-  final SJPlatformImageProvider provider;
+  final SJBytesImageProvider provider;
 }
 
 /// Texture

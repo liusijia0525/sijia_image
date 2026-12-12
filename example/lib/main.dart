@@ -276,9 +276,9 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
     );
   }
 
-  /// SJPlatformImage
+  /// SJBytesImage
   Widget _body02(BuildContext context) {
-    title.update('SJPlatformImage', sync: false);
+    title.update('SJBytesImage', sync: false);
     String url = list[index];
     SJLog.d('_body02: url=$url', null, tag: tag, tag1: tag1);
     return Center(
@@ -287,7 +287,7 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
         child: SJImage(
           url,
           fit: BoxFit.contain,
-          useSijiaPlatformImage: true,
+          useBytesImage: true,
           loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
             return Center(
               child: CircularProgressIndicator(
@@ -312,7 +312,7 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
         child: SJImage(
           url,
           fit: BoxFit.contain,
-          useSijiaPlatformImage: false,
+          useBytesImage: false,
           loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
             return Center(
               child: CircularProgressIndicator(

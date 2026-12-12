@@ -12,7 +12,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:sijia_base_kit/sijia_base_kit.dart' show SJBaseKit;
 import 'package:sijia_image/image_platform_interface.dart';
-import 'package:sijia_image/platform_image/platform_image_provider.dart';
+import 'package:sijia_image/bytes_image/bytes_image_provider.dart';
 import 'package:sijia_image/texture_image/texture_image.dart';
 import 'package:sijia_image/texture_image/texture_image_info.dart';
 
@@ -29,7 +29,13 @@ int _hash(List<int> bytes) {
 
 bool _color(List<int> a, List<int> b) => a.length == 4 && b.length == 4 && List.generate(4, (i) => (a[i] - b[i]).abs() <= 3).every((v) => v);
 
-Future<void> main() => _start(false);
+Future<void> main() {
+  // This file is a device entry point. The Flutter test runner discovers it, but the native host is not available there.
+  if (Platform.environment['FLUTTER_TEST'] == 'true') {
+    return Future<void>.value();
+  }
+  return _start(false);
+}
 @pragma('vm:entry-point')
 Future<void> deepChildMain() => _start(true);
 
@@ -99,14 +105,14 @@ Future<void> _start(bool child) async {
 
 // Keep ImageProvider.resolve, ImageCache and the production stream completer in
 // the test path. Delay only delivery of a codec decoded by Flutter's real decoder.
-class GatedCodecProvider extends SJPlatformImageProvider {
+class GatedCodecProvider extends SJBytesImageProvider {
   GatedCodecProvider() : super('assets/images/deep_animated.gif', 0, 0, 1, isOneFrameImage: false);
   final entered = Completer<ui.Codec>();
   final releaseCodec = Completer<void>();
 
   @override
   Future<ui.Codec> loadMultiFrameImage(
-    SJPlatformImageProvider key,
+    SJBytesImageProvider key,
     ImageDecoderCallback decode,
     StreamController<ImageChunkEvent> chunkEvents,
   ) => super.loadMultiFrameImage(key, (buffer, {getTargetSize}) async {
@@ -344,7 +350,7 @@ class ImageDeepRunner {
   Future<void> retryFile(String path, Uint8List valid) async {
     final file = File(path);
     await file.writeAsBytes([0, 1, 2, 3], flush: true);
-    final provider = SJPlatformImageProvider(Uri.file(path).toString(), 0, 0, 1);
+    final provider = SJBytesImageProvider(Uri.file(path).toString(), 0, 0, 1);
     providerRefs.add(WeakReference(provider));
     ImageInfo? info;
     try {
@@ -401,7 +407,7 @@ class ImageDeepRunner {
 
   Future<void> networkCodec() async {
     final session = Uri.encodeQueryComponent('${bootstrap['sessionId']}');
-    final provider = SJPlatformImageProvider('$base/animated.gif?codec=$runIndex&session=$session', 0, 0, 1, isOneFrameImage: false);
+    final provider = SJBytesImageProvider('$base/animated.gif?codec=$runIndex&session=$session', 0, 0, 1, isOneFrameImage: false);
     providerRefs.add(WeakReference(provider));
     final chunks = StreamController<ImageChunkEvent>();
     var finished = false;
@@ -443,7 +449,7 @@ class ImageDeepRunner {
 
   Future<void> networkErrorAndCancel() async {
     final session = Uri.encodeQueryComponent('${bootstrap['sessionId']}');
-    final bad = SJPlatformImageProvider('$base/missing.gif?session=$session&run=$runIndex', 0, 0, 1, isOneFrameImage: false);
+    final bad = SJBytesImageProvider('$base/missing.gif?session=$session&run=$runIndex', 0, 0, 1, isOneFrameImage: false);
     providerRefs.add(WeakReference(bad));
     final badChunks = StreamController<ImageChunkEvent>();
     Object? failure;
@@ -473,7 +479,7 @@ class ImageDeepRunner {
     final requestsBefore = await streamRequestCount();
     var requestsAtDispose = requestsBefore;
     final requestTimer = Stopwatch()..start();
-    final provider = SJPlatformImageProvider(
+    final provider = SJBytesImageProvider(
       '$base/stream/animated.gif?session=$session&run=$runIndex',
       0,
       0,
@@ -855,7 +861,7 @@ class ImageDeepRunner {
         }
       });
       await test('one-frame provider scale metadata', () async {
-        final p = SJPlatformImageProvider('$base/red.png?scale=$runIndex', 0, 0, 2);
+        final p = SJBytesImageProvider('$base/red.png?scale=$runIndex', 0, 0, 2);
         ImageInfo? info;
         providerRefs.add(WeakReference(p));
         try {

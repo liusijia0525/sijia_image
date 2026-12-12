@@ -29,6 +29,7 @@ dependencies:
   sijia_base_kit:
     git:
       url: https://github.com/liusijia0525/sijia_base_kit.git
+      ref: f0038b17480b882a750defe22b7eeabce9c3f8394f8d47a4ea45ffd734580162
 
   # SVG Image
   flutter_svg: 2.2.4
@@ -45,6 +46,8 @@ dependencies:
 
 dev_dependencies:
   flutter_lints: ^3.0.0
+  flutter_test:
+    sdk: flutter
 
 
 dependency_overrides:
