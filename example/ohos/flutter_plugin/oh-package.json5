@@ -1,0 +1,12 @@
+{
+  "name": "flutter_plugin",
+  "version": "1.0.0",
+  "description": "Please describe the basic information.",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "sijia_base_kit": "file:../har/sijia_base_kit.har",
+    "libsijia_image.so": "file:./src/main/cpp/types/libsijia_image"
+  },
+}

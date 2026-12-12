@@ -1,0 +1,13 @@
+{
+  "name": "sijia_image",
+  "version": "1.0.0",
+  "description": "Please describe the basic information.",
+  "main": "index.ets",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@ohos/flutter_ohos": "file:./har/flutter.har",
+    "libsijia_image.so": "file:./src/main/cpp/types/libsijia_image",
+    "sijia_base_kit": "file:./har/sijia_base_kit.har"
+  }
+}

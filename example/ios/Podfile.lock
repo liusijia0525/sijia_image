@@ -1,0 +1,129 @@
+PODS:
+  - Flutter (1.0.0)
+  - libavif/core (1.0.0)
+  - libde265 (1.0.15)
+  - libheif/libde265 (1.17.0):
+    - libde265 (>= 1.0.9)
+    - libheif/libheif
+  - libheif/libheif (1.17.0)
+  - librlottie (0.2.1)
+  - libwebp (1.5.0):
+    - libwebp/demux (= 1.5.0)
+    - libwebp/mux (= 1.5.0)
+    - libwebp/sharpyuv (= 1.5.0)
+    - libwebp/webp (= 1.5.0)
+  - libwebp/demux (1.5.0):
+    - libwebp/webp
+  - libwebp/mux (1.5.0):
+    - libwebp/demux
+  - libwebp/sharpyuv (1.5.0)
+  - libwebp/webp (1.5.0):
+    - libwebp/sharpyuv
+  - path_provider_foundation (0.0.1):
+    - Flutter
+    - FlutterMacOS
+  - SDWebImage (5.21.7):
+    - SDWebImage/Core (= 5.21.7)
+  - SDWebImage/Core (5.21.7)
+  - SDWebImageAVIFCoder (0.12.0):
+    - libavif/core (>= 1.0.0)
+    - SDWebImage (~> 5.10)
+  - SDWebImageHEIFCoder (0.10.1):
+    - SDWebImage/Core (~> 5.10)
+    - SDWebImageHEIFCoder/libde265 (= 0.10.1)
+  - SDWebImageHEIFCoder/libde265 (0.10.1):
+    - libheif/libde265
+    - SDWebImage/Core (~> 5.10)
+    - SDWebImageHEIFCoder/libheif
+  - SDWebImageHEIFCoder/libheif (0.10.1):
+    - libheif/libheif (>= 1.6.0)
+    - SDWebImage/Core (~> 5.10)
+  - SDWebImageLottieCoder (0.2.0):
+    - librlottie (~> 0.2)
+    - SDWebImage (~> 5.10)
+  - SDWebImagePDFCoder (1.0.1):
+    - SDWebImage (>= 5.14.1)
+  - SDWebImageSVGCoder (1.8.0):
+    - SDWebImage/Core (~> 5.6)
+  - SDWebImageWebPCoder (0.14.6):
+    - libwebp (~> 1.0)
+    - SDWebImage/Core (~> 5.17)
+  - shared_preferences_foundation (0.0.1):
+    - Flutter
+    - FlutterMacOS
+  - sijia_base_kit (0.0.1):
+    - Flutter
+  - sijia_image (0.0.1):
+    - Flutter
+    - sijia_base_kit
+  - sqflite (0.0.3):
+    - Flutter
+    - FlutterMacOS
+
+DEPENDENCIES:
+  - Flutter (from `Flutter`)
+  - path_provider_foundation (from `.symlinks/plugins/path_provider_foundation/darwin`)
+  - SDWebImage (= 5.21.7)
+  - SDWebImageAVIFCoder (= 0.12.0)
+  - SDWebImageHEIFCoder (= 0.10.1)
+  - SDWebImageLottieCoder (= 0.2.0)
+  - SDWebImagePDFCoder (= 1.0.1)
+  - SDWebImageSVGCoder (= 1.8.0)
+  - SDWebImageWebPCoder (= 0.14.6)
+  - shared_preferences_foundation (from `.symlinks/plugins/shared_preferences_foundation/darwin`)
+  - sijia_base_kit (from `.symlinks/plugins/sijia_base_kit/ios`)
+  - sijia_image (from `.symlinks/plugins/sijia_image/ios`)
+  - sqflite (from `.symlinks/plugins/sqflite/darwin`)
+
+SPEC REPOS:
+  trunk:
+    - libavif
+    - libde265
+    - libheif
+    - librlottie
+    - libwebp
+    - SDWebImage
+    - SDWebImageAVIFCoder
+    - SDWebImageHEIFCoder
+    - SDWebImageLottieCoder
+    - SDWebImagePDFCoder
+    - SDWebImageSVGCoder
+    - SDWebImageWebPCoder
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+  path_provider_foundation:
+    :path: ".symlinks/plugins/path_provider_foundation/darwin"
+  shared_preferences_foundation:
+    :path: ".symlinks/plugins/shared_preferences_foundation/darwin"
+  sijia_base_kit:
+    :path: ".symlinks/plugins/sijia_base_kit/ios"
+  sijia_image:
+    :path: ".symlinks/plugins/sijia_image/ios"
+  sqflite:
+    :path: ".symlinks/plugins/sqflite/darwin"
+
+SPEC CHECKSUMS:
+  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+  libavif: 5f8e715bea24debec477006f21ef9e95432e254d
+  libde265: 74202c59cebd1e5d0883e8a52956c1aba5f10c09
+  libheif: 3d71238c6d8aefb2408ff4da38bd5ae3a4bd442e
+  librlottie: 31aadd1f842008260fa7387f7fcb837b2fabeeea
+  libwebp: 02b23773aedb6ff1fd38cec7a77b81414c6842a8
+  path_provider_foundation: 080d55be775b7414fd5a5ef3ac137b97b097e564
+  SDWebImage: e9fc87c1aab89a8ab1bbd74eba378c6f53be8abf
+  SDWebImageAVIFCoder: 0b8994d77649a160d31fed0130b275b17119fa9b
+  SDWebImageHEIFCoder: 7743027f7a7a0437806abf3b0e1fda0915832daa
+  SDWebImageLottieCoder: 827c9c82bbaae89627391b4d6fdf39bb89be3336
+  SDWebImagePDFCoder: ec8d162f5a4a34760bf1ea3d7f818dd85dc82e81
+  SDWebImageSVGCoder: 8e10c8f6cc879c7dfb317b284e13dd589379f01c
+  SDWebImageWebPCoder: e38c0a70396191361d60c092933e22c20d5b1380
+  shared_preferences_foundation: 9e1978ff2562383bd5676f64ec4e9aa8fa06a6f7
+  sijia_base_kit: 52e2d6c5b9303d220d1d7c0263410fa8666a070b
+  sijia_image: 310cef44775c6b5749ce010b1b0f6ac92cf49af4
+  sqflite: c35dad70033b8862124f8337cc994a809fcd9fa3
+
+PODFILE CHECKSUM: ee6e613b4af793d0a13b91a5fe0790b4894a3748
+
+COCOAPODS: 1.16.2

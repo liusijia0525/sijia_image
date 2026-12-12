@@ -1,0 +1,11 @@
+include: package:flutter_lints/flutter.yaml
+
+# Additional information about this file can be found at
+# https://dart.dev/guides/language/analysis-options
+
+# 代码格式化规则
+formatter:
+  # 行宽限制
+  page_width: 160
+  # 保留行末尾的逗号
+  trailing_commas: preserve

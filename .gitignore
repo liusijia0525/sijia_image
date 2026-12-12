@@ -1,0 +1,61 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# Xcode
+*.xcuserstate
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.ipa
+*.dSYM
+*.dSYM.zip
+.symlinks/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+.build/
+.gradle/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+# Libraries should not include pubspec.lock, per https://dart.dev/guides/libraries/private-files#pubspeclock.
+**/doc/api/
+build/
+.dart_tool/
+/pubspec.lock
+
+# Machine-local SDK paths
+**/local.properties
+
+# Signing materials. Never publish keystores, certificates, or profiles.
+**/*.keystore
+**/*.jks
+**/*.p12
+**/*.p7b
+**/*.cer
+**/*.csr
+**/key.properties
+**/Certificate/
+
+# Tooling caches and dependencies
+**/.hvigor/
+**/.gradle/
+**/.preview/
+**/oh_modules/
+**/Pods/
+__debug_bin*
