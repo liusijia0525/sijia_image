@@ -1,0 +1,50 @@
+PODS:
+  - FlutterMacOS (1.0.0)
+  - path_provider_foundation (0.0.1):
+    - Flutter
+    - FlutterMacOS
+  - shared_preferences_foundation (0.0.1):
+    - Flutter
+    - FlutterMacOS
+  - sijia_base_kit (0.0.1):
+    - FlutterMacOS
+  - sijia_image (1.0.0):
+    - FlutterMacOS
+    - sijia_base_kit
+  - sqflite (0.0.3):
+    - Flutter
+    - FlutterMacOS
+
+DEPENDENCIES:
+  - FlutterMacOS (from `Flutter/ephemeral`)
+  - path_provider_foundation (from `Flutter/ephemeral/.symlinks/plugins/path_provider_foundation/darwin`)
+  - shared_preferences_foundation (from `Flutter/ephemeral/.symlinks/plugins/shared_preferences_foundation/darwin`)
+  - sijia_base_kit (from `Flutter/ephemeral/.symlinks/plugins/sijia_base_kit/macos`)
+  - sijia_image (from `Flutter/ephemeral/.symlinks/plugins/sijia_image/macos`)
+  - sqflite (from `Flutter/ephemeral/.symlinks/plugins/sqflite/darwin`)
+
+EXTERNAL SOURCES:
+  FlutterMacOS:
+    :path: Flutter/ephemeral
+  path_provider_foundation:
+    :path: Flutter/ephemeral/.symlinks/plugins/path_provider_foundation/darwin
+  shared_preferences_foundation:
+    :path: Flutter/ephemeral/.symlinks/plugins/shared_preferences_foundation/darwin
+  sijia_base_kit:
+    :path: Flutter/ephemeral/.symlinks/plugins/sijia_base_kit/macos
+  sijia_image:
+    :path: Flutter/ephemeral/.symlinks/plugins/sijia_image/macos
+  sqflite:
+    :path: Flutter/ephemeral/.symlinks/plugins/sqflite/darwin
+
+SPEC CHECKSUMS:
+  FlutterMacOS: d0db08ddef1a9af05a5ec4b724367152bb0500b1
+  path_provider_foundation: 080d55be775b7414fd5a5ef3ac137b97b097e564
+  shared_preferences_foundation: 9e1978ff2562383bd5676f64ec4e9aa8fa06a6f7
+  sijia_base_kit: 0448f80f774054f6d965bc173ab4eb05c6327fa1
+  sijia_image: 61cfe810d507f4843cde9a6cd05ce5ebb62303f2
+  sqflite: c35dad70033b8862124f8337cc994a809fcd9fa3
+
+PODFILE CHECKSUM: 9ecb1bea6cbe53e77c6f4ed7bca33c2b48e09271
+
+COCOAPODS: 1.16.2

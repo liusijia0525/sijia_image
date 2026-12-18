@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "sijia_image",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "tablet"
+    ]
+  }
+}

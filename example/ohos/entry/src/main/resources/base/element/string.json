@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "sijia_image example"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "sijia_image example"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "sijia_image_example"
+    }
+  ]
+}
